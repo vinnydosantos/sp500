@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S&P 500 Live Industry Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">S&amp;P 500 Live Dashboard</p>
+        <h1>Industry market pulse</h1>
+        <p class="subhead">
+          Live tiles update every minute with the latest price and daily movement for every S&amp;P 500 company.
+        </p>
+      </div>
+      <div class="status">
+        <div>
+          <span class="label">Last refresh</span>
+          <span id="last-refresh">Loading…</span>
+        </div>
+        <div>
+          <span class="label">Data source</span>
+          <span>Yahoo Finance (delayed)</span>
+        </div>
+        <div>
+          <span class="label">Status</span>
+          <span id="status-message">Connecting…</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search company or ticker" />
+      <div class="legend">
+        <span class="legend-item up">▲ Up</span>
+        <span class="legend-item down">▼ Down</span>
+        <span class="legend-item flat">● Flat</span>
+      </div>
+    </section>
+
+    <main id="dashboard" class="dashboard"></main>
+    <section id="empty-state" class="empty-state hidden">
+      <h2>Unable to load S&amp;P 500 companies</h2>
+      <p>
+        The dashboard couldn't reach the data sources. Please ensure you are running the page from a local web server
+        (not via file://) and that your network allows access to the sources listed above.
+      </p>
+    </section>
+
+    <template id="company-tile-template">
+      <article class="tile">
+        <div class="tile-header">
+          <div>
+            <h3 class="company-name"></h3>
+            <p class="company-symbol"></p>
+          </div>
+          <span class="trend"></span>
+        </div>
+        <div class="price-row">
+          <span class="price"></span>
+          <span class="change"></span>
+        </div>
+      </article>
+    </template>
+
+    <template id="industry-section-template">
+      <section class="industry-section">
+        <header>
+          <h2 class="industry-name"></h2>
+          <p class="industry-count"></p>
+        </header>
+        <div class="industry-grid"></div>
+      </section>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
